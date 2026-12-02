@@ -4,13 +4,56 @@
 </header>
 
 <section id="big_sec">
+    <% todos_not_done = [] %>
+    <% todos_done = [] %>
+    <% @todos.each do |todos| %>
+        <% if todos["completed"] == 1 %>
+            <% todos_not_done << todos %>
+        <% else %>
+            <% todos_done << todos %>
+        <% end %>
+    <% end %>
     <section id="todo_sec">
         <h2>Att göra</h2>
-    </section>
-    <section id="new_todo_sec">
-        <h2>Lägg till en Todo</h2>
+        <% todos_not_done.each do |todo| %>
+        <ul>
+            <li>
+                <h3><%= todo["name"] %></h3>
+                <p><%= todo["description"] %></p>
+                <% if todo["category"] == 1 %>
+                    <h6>privat</h6>
+                <% end %>
+                <form class="delete" action="/todos/<%= todo['id'] %>/delete" method="post">
+                    <input type="submit" value="Ta bort">
+                </form>
+                <form class="done/undone" action="/todos<%= todo['id'] %>/change_completed_state" method="post">
+                    <input type="submit" value="Färdig">
+                </form>
+            </li>
+        </ul>
+        <% end %>
     </section>
     <section id="completed_sec">
         <h2>Färdiga</h2>
+        <% todos_done.each do |todo| %>
+            <ul>
+                <li>
+                    <h3><%= todo["name"] %></h3>
+                    <p><%= todo["description"] %></p>
+                    <% if todo["category"] == 1 %>
+                        <p>privat</p>
+                    <% end %>
+                    <form class="delete" action="/todos<%= todo['id'] %>/delete" method="post">
+                        <input type="submit" value="Ta bort">
+                    </form>
+                    <form class="done" action="/todos<%= todo['id'] %>/change_category" method="post">
+                        <input type="submit" value="Ofärdig">
+                    </form>
+                </li>
+            </ul>
+        <% end %>
+    </section>
+    <section id="new_todo_sec">
+        <h2>Lägg till en Todo</h2>
     </section>
 </section>
