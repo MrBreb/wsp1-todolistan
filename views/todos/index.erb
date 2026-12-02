@@ -26,9 +26,10 @@
                 <form class="delete" action="/todos/<%= todo['id'] %>/delete" method="post">
                     <input type="submit" value="Ta bort">
                 </form>
-                <form class="done/undone" action="/todos<%= todo['id'] %>/change_completed_state" method="post">
+                <form class="done/undone" action="/todos/<%= todo['id'] %>/change_completed_state" method="post">
                     <input type="submit" value="Färdig">
                 </form>
+                <a href="/todos/<%= todo['id'] %>/change">Ändra</a>
             </li>
         </ul>
         <% end %>
@@ -43,17 +44,19 @@
                     <% if todo["category"] == 1 %>
                         <p>privat</p>
                     <% end %>
-                    <form class="delete" action="/todos<%= todo['id'] %>/delete" method="post">
+                    <form class="delete" action="/todos/<%= todo['id'] %>/delete" method="post">
                         <input type="submit" value="Ta bort">
                     </form>
-                    <form class="done" action="/todos<%= todo['id'] %>/change_category" method="post">
+                    <form class="done/undone" action="/todos/<%= todo['id'] %>/change_completed_state" method="post">
                         <input type="submit" value="Ofärdig">
                     </form>
+                    <a href="/todos/<%= todo['id'] %>/change">Ändra</a>
                 </li>
             </ul>
         <% end %>
     </section>
     <section id="new_todo_sec">
-        <h2>Lägg till en Todo</h2>
+        <h2>Lägg till en ny todo</h2>
+        
     </section>
 </section>

@@ -1,0 +1,5 @@
+<form action="/todos/<%= @todo['id'] %>/change" method="post">
+    <label>Namn <input type="text" name="name" id="name" value="<%= @todo['name'] %>"></label>
+    <label>Beskrivning <input type="text" name="description" id="description" value="<%= @todo['description'] %>"></label>
+    <input type="submit" value="Spara">
+</form>

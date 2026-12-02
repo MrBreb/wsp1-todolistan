@@ -24,18 +24,30 @@ class App < Sinatra::Base
         erb(:'todos/index')
     end
 
+    get '/todos/:id/change' do |id|
+        @todo = db.execute('SELECT * FROM todos WHERE id =?', id).first
+        erb(:'todos/change')
+    end
+
+    post '/todos/:id/change' do |id|
+        name = params[:name]
+        description = params[:description]
+        db.execute("UPDATE todos SET name =?, description =? WHERE id =?", [name, description, id])
+        redirect("/todos")
+    end
+
     post '/todos/:id/delete' do |id|
         db.execute("DELETE FROM todos WHERE id =?", id)
         redirect("/todos")
     end
 
     post '/todos/:id/change_completed_state' do |id|
-        if @todos[id]["category"] == 1
+        if db.execute('SELECT * FROM todos WHERE id =?', id).first["completed"] == 1
             new_state = 0 #ny state på completed
         else
             new_state = 1
         end
-        db.execute("UPDATE todos SET completed = ? WHERE id =?", new_state, id)
+        db.execute("UPDATE todos SET completed =? WHERE id =?", [new_state, id])
         redirect("/todos")
     end
 end
