@@ -7,7 +7,7 @@
     <% todos_not_done = [] %>
     <% todos_done = [] %>
     <% @todos.each do |todos| %>
-        <% if todos["completed"] == 1 %>
+        <% if todos["completed"] == 0 %>
             <% todos_not_done << todos %>
         <% else %>
             <% todos_done << todos %>
@@ -20,7 +20,7 @@
             <li>
                 <h3><%= todo["name"] %></h3>
                 <p><%= todo["description"] %></p>
-                <% if todo["category"] == 1 %>
+                <% if todo["private"] == 1 %>
                     <h6>privat</h6>
                 <% end %>
                 <form class="delete" action="/todos/<%= todo['id'] %>/delete" method="post">
@@ -41,7 +41,7 @@
                 <li>
                     <h3><%= todo["name"] %></h3>
                     <p><%= todo["description"] %></p>
-                    <% if todo["category"] == 1 %>
+                    <% if todo["private"] == 1 %>
                         <p>privat</p>
                     <% end %>
                     <form class="delete" action="/todos/<%= todo['id'] %>/delete" method="post">
@@ -57,6 +57,11 @@
     </section>
     <section id="new_todo_sec">
         <h2>Lägg till en ny todo</h2>
-        
+        <form action="/todos" method="post">
+            <label>Namn <input type="text" name="name" id="name"></label>
+            <label>Beskrivning <input type="text" name="description" id="description"></label>
+            <label>Privat <input type="checkbox" name="private" id="1"></label>
+            <input type="submit" value="Spara">
+        </form>
     </section>
 </section>

@@ -12,12 +12,12 @@ db.execute('CREATE TABLE todos (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL, 
             description TEXT,
-            category INTEGER DEFAULT 0,
+            private INTEGER DEFAULT 0,
             completed INTEGER DEFAULT 0 )')
 
 puts "🍎 Fyller på med data..."
-db.execute('INSERT INTO todos (name, description, category, completed) VALUES ("Köp mjölk", "3 lite mellanmjölk, eko", 0, 1)')
-db.execute('INSERT INTO todos (name, description, category, completed) VALUES ("Köp julgran", "En rödgran", 0, 0)')
-db.execute('INSERT INTO todos (name, description, category, completed) VALUES ("Pynta gran", "Glöm inte lamporna i granen och tomten", 1, 0)')
+db.execute('INSERT INTO todos (name, description, private, completed) VALUES ("Köp mjölk", "3 lite mellanmjölk, eko", 0, 1)')
+db.execute('INSERT INTO todos (name, description, private, completed) VALUES ("Köp julgran", "En rödgran", 0, 0)')
+db.execute('INSERT INTO todos (name, description, private, completed) VALUES ("Pynta gran", "Glöm inte lamporna i granen och tomten", 1, 0)')
 
 puts "✅ Databasen är seedad!"
