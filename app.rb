@@ -29,6 +29,11 @@ class App < Sinatra::Base
         erb(:'todos/change')
     end
 
+    get '/todos/:id/new' do |id|
+        @todo = db.execute('INSERT INTO todos (name, description, category, completed) VALUES (? ,?, ?, ?) WHERE id =?', [name, description, category, completed, id]).first
+        erb(:'todos/change')
+    end
+
     post '/todos/:id/change' do |id|
         name = params[:name]
         description = params[:description]
